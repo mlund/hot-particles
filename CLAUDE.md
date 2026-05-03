@@ -1,0 +1,3 @@
+- use idiomatic rust and _deep module design_ (opposite of shallow)
+- ask before committing
+- use cargo clippy and fmt
