@@ -1,4 +1,4 @@
-name: Build and deploy WASM to GitHub Pages
+name: Deploy WASM to GitHub Pages
 
 on:
   workflow_dispatch:
