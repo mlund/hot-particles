@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>hot_particles — 2D molecular simulation</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #1d1d1d;
+            font-family: ui-sans-serif, system-ui, sans-serif;
+            color: #eee;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        #loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+    </style>
+    
+<script type="module">
+import init, * as bindings from '/hot-particles/hot_particles-31b3dffe05cc0974.js';
+const wasm = await init({ module_or_path: '/hot-particles/hot_particles-31b3dffe05cc0974_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+<link rel="modulepreload" href="/hot-particles/hot_particles-31b3dffe05cc0974.js" crossorigin="anonymous" integrity="sha384-l/erUaLPuNPKfN8s0wrwG4AlxRlISRzlohafY/hbt9mxn6E7KVMFQxdji5KXJ9u5"><link rel="preload" href="/hot-particles/hot_particles-31b3dffe05cc0974_bg.wasm" crossorigin="anonymous" integrity="sha384-uuXrmWbmVY6VnBbfqIyijE58Ozs3jlLRxMmBIVmGNhMAnkm7wXW2JgyfoxtvBM+3" as="fetch" type="application/wasm"></head>
+<body>
+    <canvas id="the_canvas_id"></canvas>
+    <div id="loading">loading hot_particles…</div>
+</body>
+</html>
